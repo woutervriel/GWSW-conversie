@@ -34,15 +34,15 @@ De site draait op de server `185.223.163.155` achter Traefik, naast infralytics.
 1. Push naar `main`. De workflow `image` bouwt de image en zet hem op GHCR als `ghcr.io/woutervriel/gwsw-conversie:latest`. Volg de build met `gh run watch`.
 2. Haal op de server de nieuwe image op:
    ```
-   cd ~/gwsw-conversie && docker compose pull && docker compose up -d
+   cd ~/apps/gwsw-conversie && docker compose pull && docker compose up -d
    ```
 
 **Eerste keer opzetten**
 
 1. Kopieer het compose-bestand naar de server:
    ```
-   ssh app@185.223.163.155 mkdir -p gwsw-conversie
-   scp deploy/docker-compose.yml app@185.223.163.155:~/gwsw-conversie/
+   ssh app@185.223.163.155 mkdir -p apps/gwsw-conversie
+   scp deploy/docker-compose.yml app@185.223.163.155:~/apps/gwsw-conversie/
    ```
 2. Start de container met het commando hierboven. De server is al ingelogd bij GHCR.
 3. Test op de server, nog vóór de DNS naar deze server wijst:
