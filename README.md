@@ -50,7 +50,7 @@ De site draait op de server `185.223.163.155` achter Traefik, naast infralytics.
    curl -k --resolve www.gwsw-dataconversie.nl:443:127.0.0.1 https://www.gwsw-dataconversie.nl
    ```
    De HTML van de site betekent dat de labels kloppen. Een 404 betekent dat een naam in het compose-bestand (`proxy`, `production`, `letsencrypt`, `security-headers@file`) afwijkt van de Traefik-configuratie.
-4. Zet de DNS om. Nu wijst het domein naar GitHub Pages.
+4. Laat de DNS naar de server wijzen, met de proxy-vinkjes uit:
 
    | Record | Waarde |
    |---|---|
@@ -58,15 +58,23 @@ De site draait op de server `185.223.163.155` achter Traefik, naast infralytics.
    | AAAA `gwsw-dataconversie.nl` | `2a10:8c80:0:177::1` |
    | CNAME `www` | `gwsw-dataconversie.nl` |
 
-   Verwijder eerst de A-records van GitHub Pages (`185.199.108.153` t/m `185.199.111.153`) en vervang de bestaande CNAME `www` → `woutervriel.github.io`. Laat het MX-record en de twee TXT-records (SPF, Google-verificatie) staan: die zijn voor de mail.
-
-   Het certificaat: Traefik vraagt er zelf een aan bij Let's Encrypt zodra de DNS rechtstreeks naar de server wijst. Loopt de DNS via de Cloudflare-proxy, zoals bij fluvius-connect.nl, dan krijgen bezoekers het certificaat van Cloudflare.
+   Laat het MX-record en de twee TXT-records (SPF, Google-verificatie) staan: die zijn voor de mail.
 5. Controleer vanaf je eigen computer:
    ```
    curl -I https://www.gwsw-dataconversie.nl    # 200
    curl -I https://gwsw-dataconversie.nl        # 301 naar https://www.gwsw-dataconversie.nl/
    ```
-6. Zet daarna GitHub Pages uit (Settings → Pages). De branch `gh-pages` met de oude site kan blijven staan.
+
+**Certificaat en Cloudflare-proxy**
+
+De DNS loopt via de nameservers van Cloudflare, maar de proxy staat voor dit domein uit. Traefik heeft zelf een Let's Encrypt-certificaat en verlengt dat automatisch.
+
+- Krijg je een certificaatwaarschuwing (`TRAEFIK DEFAULT CERT`), dan is de aanvraag mislukt. Traefik probeert het pas opnieuw als de container opnieuw wordt aangemaakt:
+  ```
+  cd ~/apps/gwsw-conversie && docker compose up -d --force-recreate
+  ```
+  De oorzaak staat in `docker logs proxy 2>&1 | grep -i acme`.
+- Zet de proxy-vinkjes alleen aan als de SSL/TLS-modus van het domein bij Cloudflare op "Full" staat. In de modus "Flexible" krijgen bezoekers een omleidingslus. Die instelling beheert de hostingpartij.
 
 **Terug naar een vorige versie**
 

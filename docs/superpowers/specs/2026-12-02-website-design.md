@@ -55,23 +55,23 @@ GWSW-dataconversie is advies plus conversie per opdracht: eenmalig, of meerdere 
 
 **Tekst**: herschreven op basis van de huidige `index.md` en de projectpagina "GWSW-conversie" op infralytics.org. Externe links openen in een nieuw tabblad.
 
-**Afbeeldingen**: de twee dataviewer-PNG's worden overgenomen van de `gh-pages`-branch. Het conversieschema wordt opnieuw getekend als inline SVG in de nieuwe stijl.
+**Afbeeldingen**: de twee dataviewer-PNG's zijn overgenomen van de oude site. Het conversieschema wordt opnieuw getekend als inline SVG in de nieuwe stijl.
 
 ## Hosting
 
 Zelfde opzet als Fluvius-Connect:
 
-- De site komt op `main`. `gh-pages` blijft staan tot de DNS is omgezet.
+- De site staat op `main`. De branch `gh-pages` met de oude Jekyll-site is na de verhuizing verwijderd en GitHub Pages staat uit.
 - `Dockerfile`: `nginx:1.27-alpine` met `index.html`, `css/`, `assets/`.
 - `.github/workflows/image.yml`: bij een push naar `main` de image bouwen en naar `ghcr.io/woutervriel/gwsw-conversie` sturen (`latest` en `sha-<hash>`).
 - `deploy/docker-compose.yml`: Traefik-labels voor `www.gwsw-dataconversie.nl` en `gwsw-dataconversie.nl`; het kale domein verwijst door naar `www`, omdat bestaande links (onder meer op infralytics.org) naar `www` wijzen.
 - `README.md`: lokaal draaien, uitrollen, DNS omzetten, terugdraaien.
 
-De DNS omzetten en de container op de server starten doet Wouter zelf; dat staat als stappen in de README.
+Uitgevoerd op 2 december 2026: de container draait in `~/apps/gwsw-conversie` en de DNS wijst rechtstreeks naar de server, zonder Cloudflare-proxy. Traefik heeft een eigen Let's Encrypt-certificaat. Bij de zustersites staat de proxy wel aan; voor dit domein gaf dat een omleidingslus (zie de README).
 
 ## Controle
 
-- `tests/shot.sh` en `tests/shot.mjs` overgenomen uit Fluvius-Connect voor schermafbeeldingen op 1440 en 390 breed.
+- `tests/shot.mjs` overgenomen uit Fluvius-Connect voor schermafbeeldingen op 1440 en 390 breed.
 - Geen unit-tests: er is geen logica.
 
 ## Open
