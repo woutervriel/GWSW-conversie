@@ -11,6 +11,11 @@
 <meta property="og:url" content="https://www.gwsw-dataconversie.nl/">
 <meta property="og:title" content="GWSW-dataconversie">
 <meta property="og:description" content="Rioleringsdata omzetten naar een dataset conform het GWSW. Onafhankelijk van je beheersoftware, per opdracht.">
+<meta property="og:image" content="https://www.gwsw-dataconversie.nl/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GWSW-dataconversie: je rioleringsdata, conform het GWSW">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/ibm-plex-sans-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/styles.css">
@@ -25,6 +30,16 @@
         <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="16" fill="#29abe2"/><rect x="7" y="9.500" width="8" height="3" rx="1.500" fill="#fff"/><rect x="7" y="14.500" width="8" height="3" rx="1.500" fill="#fff"/><rect x="7" y="19.500" width="8" height="3" rx="1.500" fill="#fff"/><path d="M16.500 16h4" stroke="#0a2a43" stroke-width="2" stroke-linecap="round"/><circle cx="24" cy="16" r="3" fill="#0a2a43"/></svg>
         GWSW <span>dataconversie</span>
       </a>
+      <details class="menu">
+        <summary class="btn btn-ghost">Menu</summary>
+        <div onclick="this.parentNode.open=false">
+          <a href="#hoe">Hoe het werkt</a>
+          <a href="#voordelen">Voordelen</a>
+          <a href="#viewer">Dataviewer</a>
+          <a href="#referenties">Referenties</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </details>
       <div class="links">
         <a href="#hoe">Hoe het werkt</a>
         <a href="#voordelen">Voordelen</a>
@@ -37,7 +52,7 @@
     <div class="hero">
       <div>
         <p class="lab">Advies en conversie · per opdracht</p>
-        <h1>Je rioleringsdata, <em>conform het GWSW</em>.</h1>
+        <h1>Je rioleringsdata, <em>conform het GWSW</em></h1>
         <p class="lead">Wij zetten de gegevens uit je beheerpakket, GIS of spreadsheets om naar een dataset die voldoet aan het Gegevenswoordenboek Stedelijk Water. Eenmalig of zo vaak als je wilt, en onafhankelijk van je beheersoftware.</p>
         <div class="btns">
           <a class="btn btn-light" href="#contact">Neem contact op</a>
@@ -47,7 +62,7 @@
 
       <div class="hero-art">
         <svg viewBox="-4 0 508 336" role="img" aria-label="Schema: exportbestanden gaan via een mapping naar de GWSW-server. Vanaf de server gaat de dataset naar een HydX-rekenmodel en naar een dataviewer of PDOK.">
-          <text x="0" y="16">EXPORT</text>
+          <text x="0" y="16">Export</text>
           <g class="tag">
             <rect x="0" y="30" width="84" height="30" fill="#0a2a43" stroke="#2f6690"/><text x="14" y="50">.shp</text>
             <rect x="0" y="80" width="84" height="30" fill="#0a2a43" stroke="#2f6690"/><text x="14" y="100">.gml</text>
@@ -59,13 +74,13 @@
           </g>
           <circle cx="440" cy="182" r="4" fill="#0a2a43" stroke="#d3e2ee" stroke-width="1.5"/>
 
-          <text x="170" y="30">MAPPING</text>
+          <text x="170" y="30">Mapping</text>
           <rect x="170" y="40" width="150" height="110" fill="#0a2a43" stroke="#d3e2ee" stroke-width="1.5"/>
           <g fill="#4d7797"><rect x="184" y="60" width="42" height="9"/><rect x="184" y="80" width="42" height="9"/><rect x="184" y="100" width="42" height="9"/><rect x="184" y="120" width="42" height="9"/></g>
           <g fill="#29abe2"><rect x="264" y="60" width="42" height="9"/><rect x="264" y="80" width="42" height="9"/><rect x="264" y="100" width="42" height="9"/><rect x="264" y="120" width="42" height="9"/></g>
           <g fill="none" stroke="#d3e2ee" stroke-width="1.2"><path d="M226 64.500H264"/><path d="M226 84.500L264 104.500"/><path d="M226 104.500L264 84.500"/><path d="M226 124.500H264"/></g>
 
-          <text x="398" y="30">GWSW-SERVER</text>
+          <text x="440" y="30" text-anchor="middle">GWSW-server</text>
           <g stroke="#d3e2ee" stroke-width="1.5">
             <path d="M400 62v66c0 6.600 18 12 40 12s40-5.400 40-12V62" fill="#14476e"/>
             <path d="M400 84c0 6.600 18 12 40 12s40-5.400 40-12M400 106c0 6.600 18 12 40 12s40-5.400 40-12" fill="none"/>
@@ -74,12 +89,12 @@
 
           <g stroke="#7fa3bd" stroke-width="1.2" fill="none"><path d="M236 250L270 232L300 264L262 288ZM300 264L330 244M270 232L262 288"/></g>
           <g fill="#29abe2" stroke="#d3e2ee" stroke-width="1.5"><circle cx="236" cy="250" r="5"/><circle cx="270" cy="232" r="5"/><circle cx="300" cy="264" r="5"/><circle cx="262" cy="288" r="5"/><circle cx="330" cy="244" r="5" fill="#f59a23"/></g>
-          <text x="222" y="322">HYDX-REKENMODEL</text>
+          <text x="283" y="322" text-anchor="middle">HydX-rekenmodel</text>
 
           <rect x="385" y="226" width="110" height="74" fill="#0a2a43" stroke="#d3e2ee" stroke-width="1.5"/>
           <g fill="none" stroke-width="2"><path d="M395 286L420 262L446 270L484 240" stroke="#f59a23"/><path d="M420 262L412 238M446 270L458 290" stroke="#7fd0f2"/></g>
           <g fill="#0a2a43" stroke="#d3e2ee" stroke-width="1.2"><circle cx="420" cy="262" r="3.500"/><circle cx="446" cy="270" r="3.500"/></g>
-          <text x="385" y="322">VIEWER · PDOK</text>
+          <text x="440" y="322" text-anchor="middle">Viewer · PDOK</text>
         </svg>
       </div>
     </div>
@@ -91,7 +106,7 @@
     <div class="w">
       <div class="head rise">
         <p class="lab">Hoe het werkt</p>
-        <h2>Van export naar GWSW-server in vijf stappen.</h2>
+        <h2>Van export naar GWSW-server in vijf stappen</h2>
       </div>
       <ol class="steps rise">
         <li>
@@ -127,11 +142,11 @@
     </div>
   </section>
 
-  <section class="section" id="voordelen" style="padding-top:0">
+  <section class="section flush" id="voordelen">
     <div class="w">
       <div class="head rise">
         <p class="lab">Voordelen</p>
-        <h2>Elke bron, één standaard.</h2>
+        <h2>Elke bron, één standaard</h2>
       </div>
       <ul class="cards">
         <li class="card rise">
@@ -172,7 +187,7 @@
     <div class="w">
       <div class="head rise">
         <p class="lab">Dataviewer</p>
-        <h2>Je hele dataset op de kaart.</h2>
+        <h2>Je hele dataset op de kaart</h2>
         <p>Wil je meer tonen dan wat er op PDOK staat? In de dataviewer staat de volledige geconverteerde dataset, afgeschermd met een login en wachtwoord, inclusief de visualisatie van de nulmeting.</p>
       </div>
       <div class="shots">
@@ -192,7 +207,7 @@
     <div class="w">
       <div class="head rise">
         <p class="lab">Referenties</p>
-        <h2>Voor wie we dit deden.</h2>
+        <h2>Voor wie we dit deden</h2>
       </div>
       <ul class="refs rise">
         <li>Albrandswaard</li><li>Alphen aan den Rijn</li><li>Almere</li><li>Altena</li><li>Baarn</li><li>Barendrecht</li><li>Borsele</li><li>Breda</li><li>Buren</li><li>Capelle aan den IJssel</li><li>Den Haag</li><li>Dronten</li><li>Elburg</li><li>Goirle</li><li>Harderwijk</li><li>Hattem</li><li>Heusden</li><li>Houten</li><li>Kampen</li><li>Kapelle</li><li>Katwijk</li><li>Leiden</li><li>Leiderdorp</li><li>Lelystad</li><li>Maashorst</li><li>Midden-Drenthe</li><li>Neder-Betuwe</li><li>Nissewaard</li><li>Noord-Beveland</li><li>Noordoostpolder</li><li>Nunspeet</li><li>Oldebroek</li><li>Putten</li><li>Reimerswaal</li><li>Rhenen</li><li>Ridderkerk</li><li>Roosendaal</li><li>Sittard-Geleen</li><li>Soest</li><li>Staphorst</li><li>Steenbergen</li><li>Tholen</li><li>Urk</li><li>Utrecht</li><li>Utrechtse Heuvelrug</li><li>Veenendaal</li><li>Voorschoten</li><li>Wageningen</li><li>Waterschap Zuiderzeeland</li><li>Zeewolde</li><li>Zeist</li><li>Zwartewaterland</li>
@@ -200,12 +215,12 @@
     </div>
   </section>
 
-  <section class="section" style="padding-top:0">
+  <section class="section flush">
     <div class="w">
       <div class="next rise">
         <div>
           <p class="lab">Liever doorlopend?</p>
-          <h2>Automatisch aanleveren met Fluvius-Connect.</h2>
+          <h2>Automatisch aanleveren met Fluvius-Connect</h2>
           <p>Wil je niet per opdracht converteren, maar je gegevens steeds actueel op de GWSW-server hebben? Fluvius-Connect haalt ze rechtstreeks uit je beheersysteem, zet ze om, controleert ze en levert ze af. Zonder handwerk bij elke levering.</p>
         </div>
         <a class="btn btn-ghost" href="https://fluvius-connect.nl" target="_blank" rel="noopener">fluvius-connect.nl →</a>

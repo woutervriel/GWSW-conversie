@@ -35,7 +35,7 @@ GWSW-dataconversie is advies plus conversie per opdracht: eenmalig, of meerdere 
 
 ## Ontwerp
 
-**Vorm** (bijgesteld na de eerste schermafbeeldingen, akkoord van Wouter): verwant aan infralytics.org, maar met een eigen gezicht: diepblauwe banden (hero, dataviewer, contact), koppen in Space Grotesk, ronde kaarten en knoppen, een stippenraster. Het schema in de hero staat op een donkere kaart. De punten hieronder beschrijven het eerste voorstel.
+**Vorm** (bijgesteld na de eerste schermafbeeldingen, akkoord van Wouter): verwant aan infralytics.org, maar met een eigen gezicht: diepblauwe banden (hero, dataviewer, contact), koppen in IBM Plex Sans 600 (eerder Space Grotesk; vervangen bij de unslop-ronde), ronde kaarten en knoppen, een stippenraster. Het schema in de hero staat op een donkere kaart. De punten hieronder beschrijven het eerste voorstel.
 - Lichte "blauwdruk"-achtergrond met tekenraster, IBM Plex Sans en Mono (zelf gehost, overgenomen uit infralytics), dezelfde kaartstijl, mono-labels boven koppen.
 - Eigen accent: het heldere blauw uit het bestaande conversieschema (`#29abe2`-familie), zodat het een eigen site is en geen kopie.
 - Eén donkere "nacht"-band voor de dataviewer-afbeeldingen.
