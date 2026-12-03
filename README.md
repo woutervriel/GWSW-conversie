@@ -32,10 +32,7 @@ De site draait op de server `185.223.163.155` achter Traefik, naast infralytics.
 **Nieuwe versie live zetten**
 
 1. Push naar `main`. De workflow `image` bouwt de image en zet hem op GHCR als `ghcr.io/woutervriel/gwsw-conversie:latest`. Volg de build met `gh run watch`.
-2. Haal op de server de nieuwe image op:
-   ```
-   cd ~/apps/gwsw-conversie && docker compose pull && docker compose up -d
-   ```
+2. Watchtower op de server haalt de nieuwe image vanzelf op en herstart de container. Op de server hoef je niets te doen; na een paar minuten staat de nieuwe versie live.
 
 **Eerste keer opzetten**
 
@@ -44,7 +41,10 @@ De site draait op de server `185.223.163.155` achter Traefik, naast infralytics.
    ssh app@185.223.163.155 mkdir -p apps/gwsw-conversie
    scp deploy/docker-compose.yml app@185.223.163.155:~/apps/gwsw-conversie/
    ```
-2. Start de container met het commando hierboven. De server is al ingelogd bij GHCR.
+2. Start de container. De server is al ingelogd bij GHCR. Daarna houdt Watchtower hem bij.
+   ```
+   cd ~/apps/gwsw-conversie && docker compose pull && docker compose up -d
+   ```
 3. Test op de server, nog vóór de DNS naar deze server wijst:
    ```
    curl -k --resolve www.gwsw-dataconversie.nl:443:127.0.0.1 https://www.gwsw-dataconversie.nl

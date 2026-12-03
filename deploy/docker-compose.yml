@@ -1,4 +1,5 @@
-# Server compose: copy to the server next to Traefik, then: docker compose pull && docker compose up -d
+# Server compose: copy to the server next to Traefik and start once with: docker compose pull && docker compose up -d
+# After that Watchtower on the server pulls each new :latest image from GHCR automatically.
 services:
   gwsw-conversie:
     image: ghcr.io/woutervriel/gwsw-conversie:latest
